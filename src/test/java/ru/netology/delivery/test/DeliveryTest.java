@@ -14,15 +14,12 @@ import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static ru.netology.delivery.data.DataGenerator.*;
 
-import com.codeborne.selenide.Configuration;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 class DeliveryTest {
 
     @BeforeEach
     void setup() {
-        open("http://localhost:9999");
-
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--headless=new");
         options.addArguments("--no-sandbox");
@@ -31,6 +28,8 @@ class DeliveryTest {
         options.addArguments("--window-size=1920,1080");
         Configuration.browserCapabilities = options;
         Configuration.headless = true;
+
+        open("http://localhost:9999");
     }
 
     @Test

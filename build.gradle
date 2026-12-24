@@ -26,7 +26,9 @@ dependencies {
 
 test {
     useJUnitPlatform()
-    systemProperty 'selenide.headless', System.getProperty('selenide.headless')
+//    systemProperty 'selenide.headless', System.getProperty('selenide.headless')
+    systemProperty 'selenide.headless', 'true'
+    systemProperty 'chromeoptions.args', '--headless=new,--no-sandbox,--disable-dev-shm-usage,--disable-gpu,--window-size=1920,1080'
     systemProperty 'user.timezone', 'Europe/Moscow'
     systemProperty 'user.language', 'ru'
     systemProperty 'user.country', 'RU'
