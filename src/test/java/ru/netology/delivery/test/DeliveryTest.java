@@ -1,5 +1,6 @@
 package ru.netology.delivery.test;
 
+import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.SelenideElement;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -13,11 +14,23 @@ import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static ru.netology.delivery.data.DataGenerator.*;
 
+import com.codeborne.selenide.Configuration;
+import org.openqa.selenium.chrome.ChromeOptions;
+
 class DeliveryTest {
 
     @BeforeEach
     void setup() {
         open("http://localhost:9999");
+
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless=new");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--disable-gpu");
+        options.addArguments("--window-size=1920,1080");
+        Configuration.browserCapabilities = options;
+        Configuration.headless = true;
     }
 
     @Test
@@ -66,6 +79,12 @@ class DeliveryTest {
                 .press(Keys.chord(Keys.SHIFT, Keys.HOME), Keys.BACK_SPACE)
                 .setValue(secondMeetingDate);
         $$("button").find(exactText("Запланировать")).click();
-        $$("button").find(exactText("Перепланировать")).click();
+        $$("button").find(exactText("Перепланировать"))
+                .shouldBe(visible, Duration.ofSeconds(15))
+                .click();
+        $("[data-test-id='success-notification']")
+                .shouldBe(visible, Duration.ofSeconds(15))
+                .$(".notification__content")
+                .shouldHave(text("Встреча успешно запланирована на " + secondMeetingDate));
     }
 }
